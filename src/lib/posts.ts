@@ -20,7 +20,15 @@ const Front = z.object({
   bluesky: z.string().url().optional(),
   x: z.string().url().optional(),
   linkedin: z.string().url().optional(),
+  originallyPublished: z
+    .object({
+      site: z.string(),
+      url: z.string().url().optional(),
+    })
+    .optional(),
 });
+
+export type OriginallyPublished = z.infer<typeof Front>["originallyPublished"];
 
 export type Post = {
   title: string;
@@ -37,6 +45,7 @@ export type Post = {
   bluesky?: string;
   x?: string;
   linkedin?: string;
+  originallyPublished?: OriginallyPublished;
 };
 
 export type PostComplete = Post & {
@@ -90,7 +99,7 @@ export async function getAllPosts(): Promise<Post[]> {
 
     const raw = await fs.readFile(path.join(postsDir, file), "utf8");
     const { data } = matter(raw);
-    const { title, date: frontmatterDate, draft, summary, lang, tags, ogImage, hackernews, bluesky, x, linkedin } = Front.parse(data);
+    const { title, date: frontmatterDate, draft, summary, lang, tags, ogImage, hackernews, bluesky, x, linkedin, originallyPublished } = Front.parse(data);
     const date = frontmatterDate ?? getDateFromSlug(parsed.slug);
     posts.push({
       title,
@@ -106,6 +115,7 @@ export async function getAllPosts(): Promise<Post[]> {
       bluesky,
       x,
       linkedin,
+      originallyPublished,
     });
   }
 
@@ -121,7 +131,7 @@ export async function getPost(slug: string): Promise<PostComplete> {
     throw new Error(`Post not found: ${slug}`);
   }
   const { data, content } = matter(found.raw);
-  const { title, date: frontmatterDate, draft, summary, lang, tags, ogImage, hackernews, bluesky, x, linkedin } = Front.parse(data);
+  const { title, date: frontmatterDate, draft, summary, lang, tags, ogImage, hackernews, bluesky, x, linkedin, originallyPublished } = Front.parse(data);
   const date = frontmatterDate ?? getDateFromSlug(slug);
 
   // Build the current post
@@ -139,6 +149,7 @@ export async function getPost(slug: string): Promise<PostComplete> {
     bluesky,
     x,
     linkedin,
+    originallyPublished,
     content,
   };
 
