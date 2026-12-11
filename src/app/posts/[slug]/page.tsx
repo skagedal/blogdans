@@ -111,7 +111,10 @@ export default async function PostPage({
           )}
         </article>
       </main>
-      <Footer previous={post.previous} next={post.next} />
+      <Footer
+        previous={post.previous && { href: `/posts/${post.previous.slug}`, title: post.previous.title }}
+        next={post.next && { href: `/posts/${post.next.slug}`, title: post.next.title }}
+      />
     </>
   );
 }

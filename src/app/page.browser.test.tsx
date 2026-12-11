@@ -12,6 +12,7 @@ vi.mock('@/lib/posts', () => ({
       summary: 'This is a test post summary',
     },
   ])),
+  getPostYears: vi.fn(() => Promise.resolve([2023, 2020])),
 }))
 
 // Mock the Footer component
@@ -34,6 +35,10 @@ test('renders the index page', async () => {
   // Check that the mocked post is rendered
   await expect.element(screen.getByRole('link', { name: 'Test Post' })).toBeVisible()
   await expect.element(screen.getByText('This is a test post summary')).toBeVisible()
+
+  // Check that posts are grouped by year, with links to every year's page
+  await expect.element(screen.getByRole('heading', { name: '2023' })).toBeVisible()
+  await expect.element(screen.getByRole('link', { name: '2020' })).toHaveAttribute('href', '/year/2020')
 
   // Check that the footer is rendered
   await expect.element(screen.getByTestId('footer')).toBeVisible()

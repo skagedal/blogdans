@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { z } from "zod";
 import { config } from "@/config";
+import { yearOf } from "@/lib/years";
 
 const postsDir = path.join(process.cwd(), "content", "posts");
 
@@ -150,4 +151,17 @@ export async function getPost(slug: string): Promise<PostComplete> {
   }
 
   return currentPost;
+}
+
+/**
+ * @returns The years that have posts, newest first
+ */
+export async function getPostYears(): Promise<number[]> {
+  const posts = await getAllPosts();
+  return [...new Set(posts.map(yearOf))];
+}
+
+export async function getPostsForYear(year: number): Promise<Post[]> {
+  const posts = await getAllPosts();
+  return posts.filter((p) => yearOf(p) === year);
 }
