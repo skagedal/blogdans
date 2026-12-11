@@ -7,6 +7,7 @@ import { Footer } from "@/components/footer";
 import z from "zod";
 import { Comments } from "@/components/comments/comments";
 import { DraftCard } from "@/components/draft";
+import { OriginallyPublished } from "@/components/originally-published";
 import { FeatureManagementSearchParams, getFeatures } from "@/lib/feature-management";
 
 const paramsSchema = z.object({
@@ -84,7 +85,7 @@ export default async function PostPage({
   return (
     <>
       <main className="mx-auto max-w-3xl flex-1 p-4">
-        <article>
+        <article lang={post.lang}>
           <header className="mb-8">
             <h1 className="text-3xl sm:text-4xl font-bold mb-2">
               {post.title}
@@ -93,6 +94,9 @@ export default async function PostPage({
               <time dateTime={post.date.toISOString()}>
                 {format(new Date(post.date), "MMMM d, yyyy")}
               </time>
+              {post.originallyPublished && (
+                <OriginallyPublished origin={post.originallyPublished} />
+              )}
             </div>
           </header>
           {post.draft && <DraftCard />}

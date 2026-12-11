@@ -1,0 +1,15 @@
+---
+title: "Sånt jag gör i stället."
+lang: sv
+originallyPublished:
+  site: "Simons blogg"
+  url: "http://helgo.net/simon/weblog/pivot/entry.php?id=156"
+---
+
+[Barseblog tipsade](http://helgo.net/barse/archives/000486.html) om [Indietits](http://www.indietits.com/), en serie om pippifåglar (här vill jag länka till [Stäcks](http://helgo.net/john/) lag om de tre sorters fåglarna (anka, örn och pippifågel var det va?) men hittar inget annat än en referens i Enars [motbok](http://helgo.net/enar/bok/index.php?search_name=&search_message=pippif%E5gel)) som snackar popmusik - mycket skojigt. Via [del.icio.us](http://del.icio.us/tag/indie+comics) upptäckte jag att detta är ett sidoprojekt från snubben som gör [Questionable Content](http://www.questionablecontent.net/), en halvkul indienamedroppande webbserie. Så den satt jag och läste hela natten, alla 337 avsnitt. [Sanningen bakom Air och Sigur Rós](http://www.questionablecontent.net/view.php?comic=123) var t ex intressant. Det blir ju aldrig [White Ninja](http://helgo.net/simon/weblog/archives/archive_2004-w42.php)-roligt (förutom kanske då WN-killen gästritar en strip! som jag inte orkar leta upp.) men småputtrande trevligt.
+
+En annan passion of lately som jag känner att jag behöver skriva om är [SuperTux](http://supertux.berlios.de/), ett [fritt](http://www.gnu.org/philosophy/free-sw.html) 2D jump'n'run i Mario-ripoff-skolan. The good kind of dataspel, alltså. [Mats tipsade](http://www.mosebok.org/?p=99), och jag föll som en fura. Tyvärr är det allt för kort, och efter att ha varvat det en och snart två gånger blev jag lite sugen på att se om man kunde hacka lite på det. Det följer med en leveleditor, men det vore kul att göra lite egna monster och grejer. Henrik nappade på iden, och satte igång att försöka kompilera med [Cygwin](http://www.cygwin.com/). Han kom inte riktigt hela vägen, fastnade i nåt SDL-lib. Jag tror man ska använda [MinGW](http://www.mingw.org/) i stället.
+
+Men jag fick en tanke som jag har tänkt ibland, att man borde ta tag i det där med att köra Linux igen. Speciellt då man vill programmera, om man skulle känna för det ibland. Den nya distron som är poppis bland [GNOME-kids](http://planet.gnome.org/) dessa dagar är visst [Ubuntu](http://www.ubuntulinux.org/) ("Linux for human beings"), en Debian-baserad "linux for the desktop"-historia som visst ska vara bra och enkel, hassle-free. Så jag tankade ner nån slags live-CD, med vilken man kan testa det hela utan att behöva installera, och döm om min förvåning - och glädje! - då den utan att blinka korrekt identifierade mitt nätverkskort, grafikkort och till och med ljudkort - en feat som ingen av de distros jag har testat på den här datorn har kommit i närheten av. Så då blev jag glad. Och tänkte att det här ska jag installera. Ja. Det tänkte jag. Så det ska jag göra.
+
+Jag har också roat mig lite med MSN Messenger 7.0 och [Betapet](http://www.betapet.com/). Men nu får det vara nog med linkdroppandet. Jag har fortfarande inte hittat min batteriladdare.
