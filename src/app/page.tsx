@@ -1,12 +1,14 @@
-import { getAllPosts, getPostYears } from "@/lib/posts";
+import { getAllPosts } from "@/lib/posts";
+import { dayOf } from "@/lib/archive";
 import { Footer } from "@/components/footer";
-import { PostsByYear, YearLinks } from "@/components/post-list";
-import { H2, Paragraph } from "@/components/ui/typography";
+import { PostList } from "@/components/post-list";
+import { Anchor, H2, Paragraph } from "@/components/ui/typography";
 
 const LATEST_POSTS = 5;
 
 export default async function BlogIndex() {
-  const [posts, years] = await Promise.all([getAllPosts(), getPostYears()]);
+  const posts = await getAllPosts();
+  const more = posts[LATEST_POSTS];
   return (
     <>
       <main className="mx-auto max-w-3xl flex-1 p-4">
@@ -21,8 +23,12 @@ export default async function BlogIndex() {
           </div>
           <section>
             <H2>Posts</H2>
-            <PostsByYear posts={posts.slice(0, LATEST_POSTS)} />
-            <YearLinks years={years} />
+            <PostList posts={posts.slice(0, LATEST_POSTS)} heading="h3" />
+            {more && (
+              <Paragraph className="mt-10">
+                <Anchor href={`/archive?from=${dayOf(more)}`}>More posts →</Anchor>
+              </Paragraph>
+            )}
           </section>
         </div>
       </main>
