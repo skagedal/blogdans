@@ -1,0 +1,10 @@
+---
+title: "Surfsnurr"
+lang: sv
+originallyPublished:
+  site: "Simons blogg"
+  url: "http://helgo.net/simon/weblog/pivot/entry.php?id=68"
+---
+
+Jo, jag höll på och läste om [The KLF](ftp://ftp.xmission.com/pub/users/l/lazlo/music/klf/klf-faq-199703.txt) och deras kopplingar till [Robert Anton Wilson](http://www.rawilson.com/main.shtml)s och Robert Sheas
+Illuminatus!-trilogi, som jag förresten gärna vill läsa, men då jag inte visste vad begreppet [Eschaton](http://en.wikipedia.org/wiki/Eschaton) var för något så vände jag mig till [Wikipedia](http://www.wikipedia.org/) (eller först till [Google](http://google.com), men det var inte särskilt lyckat) och läste att den [Marxistiska](http://en.wikipedia.org/wiki/Marxism) iden om världskommunism kunde ses som en form av eskatologi, vilket ledde mig till att börja läsa om [Marxistisk filosofi](http://en.wikipedia.org/wiki/Marxist_philosophy), [dialektisk materialism](http://en.wikipedia.org/wiki/Dialectical_materialism) och sånt där och [superstrukturer](http://en.wikipedia.org/wiki/Superstructure) (heter det "överbyggnad"?), vilket ledde mig in på den mycket märkligt strukturerade Wikipediasidan [Structure](http://en.wikipedia.org/wiki/Structure), jag blev i alla fall nyfiken på vad [General semantics](http://en.wikipedia.org/wiki/General_semantics) var för något, vad det var kommer jag inte ihåg eller fattade inte men det ledde vidare till [Neuro-Linguistic Programming](http://en.wikipedia.org/wiki/Neuro-Linguistic_Programming), som verkar var nån slags terapiform som inte är poppis i den vetenskapliga världen, men som går ut på att man ska programmera sig själv till rätt beteende, det [kritiserades](http://skepdic.com/neurolin.html) i alla fall på [The Skeptic's Dictionary](http://skepdic.com/), där jag läste om en massa skoj saker, bland annat den påstådde luftarianen [Jasmuheen](http://www.jasmuheen.com/) och hennes [Cosmic Internet Academy (C.I.A.)](http://www.selfempowermentacademy.com.au/), vars logga och sköna paranoida akronymer fick mig att tänka på The KLF igen.

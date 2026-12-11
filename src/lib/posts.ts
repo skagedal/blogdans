@@ -18,7 +18,16 @@ const Front = z.object({
   hackernews: z.string().url().optional(),
   bluesky: z.string().url().optional(),
   linkedin: z.string().url().optional(),
+  lang: z.string().optional(),
+  originallyPublished: z
+    .object({
+      site: z.string(),
+      url: z.string().url().optional(),
+    })
+    .optional(),
 });
+
+export type OriginallyPublished = z.infer<typeof Front>["originallyPublished"];
 
 export type Post = {
   title: string;
@@ -32,6 +41,8 @@ export type Post = {
   hackernews?: string;
   bluesky?: string;
   linkedin?: string;
+  lang?: string;
+  originallyPublished?: OriginallyPublished;
 };
 
 export type PostComplete = Post & {
@@ -85,7 +96,7 @@ export async function getAllPosts(): Promise<Post[]> {
 
     const raw = await fs.readFile(path.join(postsDir, file), "utf8");
     const { data } = matter(raw);
-    const { title, date: frontmatterDate, draft, summary, tags, ogImage, hackernews, bluesky, linkedin } = Front.parse(data);
+    const { title, date: frontmatterDate, draft, summary, tags, ogImage, hackernews, bluesky, linkedin, lang, originallyPublished } = Front.parse(data);
     const date = frontmatterDate ?? getDateFromSlug(parsed.slug);
     posts.push({
       title,
@@ -99,6 +110,8 @@ export async function getAllPosts(): Promise<Post[]> {
       hackernews,
       bluesky,
       linkedin,
+      lang,
+      originallyPublished,
     });
   }
 
@@ -114,7 +127,7 @@ export async function getPost(slug: string): Promise<PostComplete> {
     throw new Error(`Post not found: ${slug}`);
   }
   const { data, content } = matter(found.raw);
-  const { title, date: frontmatterDate, draft, summary, tags, ogImage, hackernews, bluesky, linkedin } = Front.parse(data);
+  const { title, date: frontmatterDate, draft, summary, tags, ogImage, hackernews, bluesky, linkedin, lang, originallyPublished } = Front.parse(data);
   const date = frontmatterDate ?? getDateFromSlug(slug);
 
   // Build the current post
@@ -130,6 +143,8 @@ export async function getPost(slug: string): Promise<PostComplete> {
     hackernews,
     bluesky,
     linkedin,
+    lang,
+    originallyPublished,
     content,
   };
 
