@@ -1,10 +1,14 @@
-import { format } from "date-fns";
 import { getAllPosts } from "@/lib/posts";
+import { dayOf } from "@/lib/archive";
 import { Footer } from "@/components/footer";
-import { Anchor, H2, H3, Paragraph } from "@/components/ui/typography";
+import { PostList } from "@/components/post-list";
+import { Anchor, H2, Paragraph } from "@/components/ui/typography";
+
+const LATEST_POSTS = 5;
 
 export default async function BlogIndex() {
   const posts = await getAllPosts();
+  const more = posts[LATEST_POSTS];
   return (
     <>
       <main className="mx-auto max-w-3xl flex-1 p-4">
@@ -19,34 +23,13 @@ export default async function BlogIndex() {
           </div>
           <section>
             <H2>Posts</H2>
-            <div className="space-y-8">
-              {posts.map((post) => (
-                <article key={post.slug}>
-                  <H3 className="mb-0">
-                    <Anchor
-                      href={`/posts/${post.slug}`}
-                    >
-                      {post.title}
-                    </Anchor>
-                    {post.draft && (
-                      <span className="ml-2 text-sm font-normal text-gray-500 border border-gray-400 px-2 py-0.5 rounded">
-                        Draft
-                      </span>
-                    )}
-                  </H3>
-                  <time
-                    className="text-sm text-gray-600 m-0"
-                    dateTime={post.date.toISOString()}
-                  >
-                    {format(new Date(post.date), "MMMM d, yyyy")}
-                  </time>
-                  {post.summary && (
-                    <Paragraph className="mt-2">{post.summary}</Paragraph>
-                  )}
-                </article>
-              ))}
-            </div>
-          </section>{" "}
+            <PostList posts={posts.slice(0, LATEST_POSTS)} heading="h3" />
+            {more && (
+              <Paragraph className="mt-10">
+                <Anchor href={`/archive?from=${dayOf(more)}`}>More posts →</Anchor>
+              </Paragraph>
+            )}
+          </section>
         </div>
       </main>
       <Footer />
