@@ -1,7 +1,7 @@
 ---
 title: Contact
 nav: false
-summary: How to get in touch with Simon Kågedal.
+summary: How to get in touch.
 ---
 
 - E-mail: [skagedal@gmail.com](mailto:skagedal@gmail.com)
