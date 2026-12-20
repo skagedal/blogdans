@@ -1,6 +1,7 @@
 import { Post } from "@/lib/posts";
 import { Next, Prev } from "./prev-next";
 import { SiGithub, SiBluesky } from "react-icons/si";
+import { FaLinkedin } from "react-icons/fa";
 import { RssIcon } from "lucide-react";
 
 export function Footer({ previous, next }: { previous?: Post; next?: Post }) {
@@ -36,6 +37,9 @@ export default function SocialLinks() {
       </a>
       <a href="https://bsky.app/profile/skagedal.tech">
         <SiBluesky />
+      </a>
+      <a href="https://www.linkedin.com/in/skagedal/" aria-label="LinkedIn" title="LinkedIn">
+        <FaLinkedin />
       </a>
       <a href="/feed.xml" aria-label="RSS feed" title="RSS feed">
         <RssIcon />
