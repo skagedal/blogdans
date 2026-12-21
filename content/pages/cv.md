@@ -75,6 +75,7 @@ humanity. Father, musician and psychologist. Long story.
 *2004 – 2010*
 
 - Master of Psychology (Psykologprogrammet).
+- Thesis: [*Terapeutiska processer i en gruppbehandling för depression: En utforskande pilotstudie om beteendeaktivering*](/papers/kagedal-2010-terapeutiska-processer-beteendeaktivering.pdf) (2010, in Swedish, PDF). A mixed-methods process study of behavioural activation group therapy for depression.
 
 ### University of Uppsala
 
