@@ -173,10 +173,13 @@ just på grund av de här farhågorna.
 För det andra har branschen,
 när det väl gällt faktisk reglering,
 till stor del lobbat _emot_ den.
-Sommaren 2025 fanns ett tioårigt förbud mot delstaternas AI-lagar med i Trumps stora budgetlagförslag;
-senaten [strök det med 99 röster mot 1](https://time.com/7299044/senators-reject-10-year-ban-on-state-level-ai-regulation-in-blow-to-big-tech/).
-Förbudet hade, som Scott Alexander skriver i sin genomgång, starkt stöd från AI-pengar,
-och det var en bred koalition av andra grupper som stoppade det.
+Jag är verkligen ingen expert på turerna kring olika lagstiftningsförsök, men här kommer några exempel.
+Sommaren 2025 fanns ett tioårigt förbud mot delstaternas AI-lagar med i Trumps stora budgetlagförslag.
+Man skulle alltså förbjuda delstaterna att reglera AI.
+Senaten [strök lyckligtvis förslaget](https://time.com/7299044/senators-reject-10-year-ban-on-state-level-ai-regulation-in-blow-to-big-tech/) med 99 röster mot 1.
+Förbudet hade, som Scott Alexander skriver i sin genomgång, starkt stöd från AI-pengar.
+Det var en bred koalition av andra grupper som drev på för att stoppa det.
+
 Samma sommar startades super-PAC:en Leading the Future,
 med pengar från bland andra OpenAI:s ordförande Greg Brockman och riskkapitalbolaget Andreessen Horowitz,
 för att [motarbeta delstatlig AI-reglering](https://fortune.com/2025/08/26/openai-president-greg-brockman-andreessen-horowitz-super-pac-ai-pro-innovation/).
