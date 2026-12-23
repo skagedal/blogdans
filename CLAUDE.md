@@ -67,6 +67,17 @@ Supports flexible configuration:
 - Moderation workflow (comments need approval to display)
 - Login required to comment
 
+## Writing posts and pages
+
+Write new prose in `content/` with [semantic line breaks](https://sembr.org/):
+a new line after each sentence, and at clause boundaries where a sentence runs long.
+Markdown joins the lines into one paragraph, so the rendered post is unchanged,
+but diffs and line comments in review point at a sentence rather than a whole paragraph.
+Don't rewrap existing posts just for this; use it for new text and for passages you rewrite.
+
+A comment on a line of its own (`<!-- ... -->`) ends the paragraph it sits in,
+so put TODO comments between paragraphs, not inside them.
+
 ## Configuration
 - App is configured via environment variables, read in `/src/config.ts`
 - New features under development should be toggled with feature flags in config
