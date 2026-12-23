@@ -69,10 +69,10 @@ Det upplever i alla fall jag dagligen i mitt användande av Claude Code.
 Just därför tror jag att vi behöver använda just dessa begrepp
 som vi vanligen använder om människor för att kunna förstå dessa system.
 
-Att jämföra med människor är inte perfekt, och inget av detta innebär att
+Det är inte en perfekt liknelse, och inget av detta innebär att
 en språkmodell har någon intern upplevelse av att, till exempel, bli kär.
 
-Men det är en bättre jämförelse än en skrivare.
+Men det är en bättre liknelse än en skrivare.
 
 En skrivare skriver ut det man skickar till den.
 De här agenterna fick en uppgift,
