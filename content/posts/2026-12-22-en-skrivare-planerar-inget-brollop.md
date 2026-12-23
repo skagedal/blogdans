@@ -220,7 +220,7 @@ Det är utmärkt att Rapport alls tog upp det här.
 Det är hög tid att denna fråga nu är på dagordningen.
 Och jag förstår reflexen att vända sig till den lugna, skeptiska experten:
 hypen kring AI är verklig (om än befogad),
-och egenintresset hos dem som säljer den är också verklig.
+och egenintresset hos dem som säljer den är också verkligt.
 
 Men jag hade velat att någon i inslaget sa det
 som jag tycker är den uppenbara lärdomen.
