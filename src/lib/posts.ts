@@ -14,6 +14,7 @@ const Front = z.object({
   draft: z.boolean().optional().default(false),
   tags: z.array(z.string()).optional(),
   summary: z.string().optional(),
+  lang: z.string().optional(),
   ogImage: z.string().optional(),
   hackernews: z.string().url().optional(),
   bluesky: z.string().url().optional(),
@@ -25,6 +26,8 @@ export type Post = {
   date: Date;
   draft: boolean;
   summary: string;
+  /** BCP 47 language tag of the post's text; the site default is English. */
+  lang?: string;
   slug: string;
   format: PostFormat;
   tags?: string[];
@@ -85,13 +88,14 @@ export async function getAllPosts(): Promise<Post[]> {
 
     const raw = await fs.readFile(path.join(postsDir, file), "utf8");
     const { data } = matter(raw);
-    const { title, date: frontmatterDate, draft, summary, tags, ogImage, hackernews, bluesky, linkedin } = Front.parse(data);
+    const { title, date: frontmatterDate, draft, summary, lang, tags, ogImage, hackernews, bluesky, linkedin } = Front.parse(data);
     const date = frontmatterDate ?? getDateFromSlug(parsed.slug);
     posts.push({
       title,
       date,
       draft: draft || false,
       summary: summary || "",
+      lang,
       slug: parsed.slug,
       format: parsed.format,
       tags,
@@ -114,7 +118,7 @@ export async function getPost(slug: string): Promise<PostComplete> {
     throw new Error(`Post not found: ${slug}`);
   }
   const { data, content } = matter(found.raw);
-  const { title, date: frontmatterDate, draft, summary, tags, ogImage, hackernews, bluesky, linkedin } = Front.parse(data);
+  const { title, date: frontmatterDate, draft, summary, lang, tags, ogImage, hackernews, bluesky, linkedin } = Front.parse(data);
   const date = frontmatterDate ?? getDateFromSlug(slug);
 
   // Build the current post
@@ -123,6 +127,7 @@ export async function getPost(slug: string): Promise<PostComplete> {
     date,
     draft: draft || false,
     summary: summary || "",
+    lang,
     slug,
     format: found.format,
     tags,

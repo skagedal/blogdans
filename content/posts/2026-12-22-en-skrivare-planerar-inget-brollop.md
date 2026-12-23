@@ -2,6 +2,7 @@
 layout: post
 title: "En skrivare planerar inget bröllop"
 draft: true
+lang: sv
 # bluesky:
 # hackernews:
 # linkedin:

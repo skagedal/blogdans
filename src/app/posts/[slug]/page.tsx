@@ -86,7 +86,7 @@ export default async function PostPage({
       <main className="mx-auto max-w-3xl flex-1 p-4">
         <article>
           <header className="mb-8">
-            <h1 className="text-3xl sm:text-4xl font-bold mb-2">
+            <h1 lang={post.lang} className="text-3xl sm:text-4xl font-bold mb-2">
               {post.title}
             </h1>
             <div className="text-sm text-muted-foreground space-y-1 mt-0">
@@ -96,11 +96,13 @@ export default async function PostPage({
             </div>
           </header>
           {post.draft && <DraftCard />}
-          {post.format === "mdx" ? (
-            <MdxPost content={post.content} />
-          ) : (
-            <MarkdownPost content={post.content} />
-          )}
+          <div lang={post.lang}>
+            {post.format === "mdx" ? (
+              <MdxPost content={post.content} />
+            ) : (
+              <MarkdownPost content={post.content} />
+            )}
+          </div>
           {showComments && (
             <Comments
               pageId={slug}

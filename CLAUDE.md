@@ -28,6 +28,8 @@ This is a Next.js blog application for skagedal.tech with App Router, featuring:
   `<Asciinema src=... alt=... />` (allowlist in `src/components/markdown-components.tsx`).
   The RSS feed replaces components with their `alt` text. See `RECORDING.md` for casts.
 - **Draft support**: Posts can be marked as drafts in frontmatter
+- **Language**: `lang: sv` (any BCP 47 tag) marks a post not written in English; the post page sets it
+  on the title and body, while the site itself stays `lang="en"`
 - **Navigation**: Chronological ordering with prev/next links
 - **Standalone pages** stored in `/content/pages/` (e.g. About, CV), served at `/<slug>`
   by `src/app/[slug]/page.tsx`. Frontmatter: `title`, optional `navTitle`, `navOrder`
