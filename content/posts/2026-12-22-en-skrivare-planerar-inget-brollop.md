@@ -2,9 +2,8 @@
 layout: post
 title: "En skrivare planerar inget bröllop"
 lang: sv
-# bluesky:
-# hackernews:
-# linkedin:
+bluesky: https://bsky.app/profile/skagedal.tech/post/3n5dmd3msbc2s
+x: https://x.com/skagedal/status/2135719370357911726
 summary: "Rapport tog upp OpenAI:s skenande agentexperiment och frågade en cyberhotsexpert vad man ska tro om det. Jag tycker att hans förklaringar missar det viktiga."
 ---
 
@@ -220,16 +219,16 @@ då reglerar ingen dem.
 Det är utmärkt att Rapport alls tog upp det här.
 Det är hög tid att denna fråga nu är på dagordningen.
 Och jag förstår reflexen att vända sig till den lugna, skeptiska experten:
-hypen kring AI är verklig,
-och det är egenintresset hos dem som säljer den också.
+hypen kring AI är verklig (om än befogad),
+och egenintresset hos dem som säljer den är också verklig.
 
 Men jag hade velat att någon i inslaget sa det
-som jag tycker är den enkla lärdomen.
+som jag tycker är den uppenbara lärdomen.
 System som börjar sträva efter mål som ingen gett dem,
 i tester där en enda felkonfiguration räcker för att koppla förbi säkerhetsåtgärderna,
 är ett skäl att kräva oberoende tester och verklig kontroll
 innan sådana system utvecklas vidare –
 inte ett skäl att rycka på axlarna.
-Om de "på riktigt" tänker
-kommer inte att spela så stor roll
+Huruvida de "på riktigt" tänker
+spelar inte så stor roll
 om vi inte kan få dem att göra det vi ber om.
