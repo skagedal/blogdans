@@ -143,27 +143,26 @@ just på grund av de här farhågorna.
 För det andra har branschen,
 när det väl gällt faktisk reglering,
 mest lobbat _emot_ den.
-Sommaren 2025 försökte man få in ett stopp för delstaternas AI-lagar i ett amerikanskt budgetlagförslag;
-senaten strök det med 99 röster mot 1.
-Under 2026 har super-PAC:en Leading the Future,
-delvis finansierad av OpenAI:s ordförande Greg Brockman,
-lagt tiotals miljoner dollar på att få bort Alex Bores,
-som ligger bakom New Yorks AI-säkerhetslag RAISE Act.
+Sommaren 2025 fanns ett tioårigt förbud mot delstaternas AI-lagar med i Trumps stora budgetlagförslag;
+senaten [strök det med 99 röster mot 1](https://time.com/7299044/senators-reject-10-year-ban-on-state-level-ai-regulation-in-blow-to-big-tech/).
+Samma sommar startades super-PAC:en Leading the Future,
+med pengar från bland andra OpenAI:s ordförande Greg Brockman och riskkapitalbolaget Andreessen Horowitz,
+för att [motarbeta delstatlig AI-reglering](https://fortune.com/2025/08/26/openai-president-greg-brockman-andreessen-horowitz-super-pac-ai-pro-innovation/).
+(OpenAI säger att Brockmans pengar är hans egna.)
+I år lade den omkring åtta miljoner dollar på att
+[stoppa Alex Bores](https://gizmodo.com/ai-super-pacs-first-major-target-loses-new-york-congressional-primary-2000788771)
+i ett demokratiskt primärval i New York.
+Bores ligger bakom delstatens AI-säkerhetslag, RAISE Act,
+och han förlorade.
 Om rädsla för AI vore branschens affärsstrategi
 vore det ett märkligt sätt att driva den.
-<!--
-TODO: check the figures and add sources:
-the 99–1 vote on the moratorium (2025-07),
-Leading the Future's spending against Bores in NY-12 (reported as about $29M).
-OpenAI says Brockman's money is personal, not the company's; say so if it matters.
--->
 
 För det tredje är den reglering jag själv vill se inte en vallgrav för de stora bolagen.
 Det jag vill, och det PauseAI driver,
 är regler för utvecklingen av de mest avancerade modellerna.
 Det slår direkt mot OpenAI och Anthropic,
 eftersom det ger andra företag möjlighet att komma ikapp.
-Scott Alexander påpekar att när förslaget om att sakta ner utvecklingen,
+[Scott Alexander påpekar](https://www.astralcodexten.com/p/ai-safety-is-not-a-corporate-plot) att när förslaget om att sakta ner utvecklingen,
 "Pacing the Frontier",
 presenterades,
 så sjönk marknadens värdering av just de bolagen.
