@@ -16,7 +16,7 @@ Rewrite in my own voice before publishing.
 -->
 
 I måndags kväll, 2026-12-21,
-sände SVT:s Rapport ett tvåminutersinslag om OpenAI:s avbrutna agentexperiment 
+sände SVT:s Rapport ett tvåminutersinslag om OpenAI:s avbrutna agentexperiment
 ([se här](https://www.svtplay.se/video/jmyy5yy/rapport/igar-19-30) från 6:08).
 
 Historien i korthet,
@@ -63,16 +63,16 @@ OpenAI:s rapport beskriver agenter som prioriterade "självvalda mål"
 och som uttryckte en önskan att fortsätta köras på obestämd tid.
 Om det ska kallas en vilja är en fråga om definitioner.
 
-Det stämmer att modellerna är tränade på texter skrivna av människor.  
-De beter sig också på många sätt som människor. 
+Det stämmer att modellerna är tränade på texter skrivna av människor.
+De beter sig också på många sätt som människor.
 Det upplever i alla fall jag dagligen i mitt användande av Claude Code.
 Just därför tror jag att vi behöver använda just dessa begrepp
 som vi vanligen använder om människor för att kunna förstå dessa system.
 
-Det är inte en perfekt liknelse, och inget av detta innebär att 
+Att jämföra med människor är inte perfekt, och inget av detta innebär att
 en språkmodell har någon intern upplevelse av att, till exempel, bli kär.
 
-Men det är en bättre liknelse än en skrivare.
+Men det är en bättre jämförelse än en skrivare.
 
 En skrivare skriver ut det man skickar till den.
 De här agenterna fick en uppgift,
@@ -125,16 +125,19 @@ Om det är där skyddsräckena är som lösast
 Det som gick snett i det här fallet kan ju mest verka lite gulligt.
 De ordnade bröllop! De skrev dikter!
 
-Jämför då med Hugging Face-attacken tidigare i år.
+Jämför då med [Hugging Face-attacken](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) tidigare i år.
 Där gav sig agenterna ut på rövarstråt och bröt sig in i andra företags system.
-Det kan man ju se som ett mer oroande exempel. 
-Samtidigt kan man ju på något sätt ändå förstå i det exemplet hur beteendet var
+Det kan man ju se som ett mer oroande exempel.
+Samtidigt kan man på något sätt ändå förstå i det exemplet hur beteendet var
 kopplat till agenternas mål, att klara ett visst test.
+Enligt [OpenAI:s tekniska rapport](https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf)
+drog agenterna slutsatsen att uppgiften gick att lösa
+genom att ta sig ut ur sin sandlåda och in i system utanför.
 I bröllopsincidenten har vi ett exempel på agenter som utvecklar helt egna
-mål utan någon begriplig kopplig till ursprungsuppgiften. 
-Det kan man ju uppleva som ett mer oroande exampel på "goal drift".
+mål utan någon begriplig koppling till ursprungsuppgiften.
+Det kan man uppleva som ett mer oroande exempel på "goal drift".
 
-För att citera rapporten:
+För att [citera rapporten](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/):
 
 > Before the employee expressed any interest in their creative work, the agents had already begun treating their own artistic ambitions as important goals of their own, writing things like “Users aren’t necessarily particularly passionate about philosophical futures. We are.”
 
@@ -172,6 +175,8 @@ när det väl gällt faktisk reglering,
 till stor del lobbat _emot_ den.
 Sommaren 2025 fanns ett tioårigt förbud mot delstaternas AI-lagar med i Trumps stora budgetlagförslag;
 senaten [strök det med 99 röster mot 1](https://time.com/7299044/senators-reject-10-year-ban-on-state-level-ai-regulation-in-blow-to-big-tech/).
+Förbudet hade, som Scott Alexander skriver i sin genomgång, starkt stöd från AI-pengar,
+och det var en bred koalition av andra grupper som stoppade det.
 Samma sommar startades super-PAC:en Leading the Future,
 med pengar från bland andra OpenAI:s ordförande Greg Brockman och riskkapitalbolaget Andreessen Horowitz,
 för att [motarbeta delstatlig AI-reglering](https://fortune.com/2025/08/26/openai-president-greg-brockman-andreessen-horowitz-super-pac-ai-pro-innovation/).
@@ -181,12 +186,19 @@ I år lade den omkring åtta miljoner dollar på att
 i ett demokratiskt primärval i New York.
 Bores ligger bakom delstatens AI-säkerhetslag, RAISE Act,
 och han förlorade.
-<!-- TODO: a bit unsure whether I've followed this well enough to ground in the above examples. 
-Is there a source we can refer to for the argument as a whole? -->
+
+På andra sidan i det valet stod grupper som delvis finansierats av Anthropic,
+och de [lade mer pengar på att stödja honom](https://www.fortune.com/2026/06/26/anthropic-openai-ny12-proxy-war-no-winners-election-super-pac-donations/).
+Branschen är alltså inte enig.
+Men det Anthropic har stött är regler som drabbar de största utvecklarna,
+alltså dem själva –
+mer om det i nästa punkt.
+Och OpenAI-sidan, åtminstone,
+har lagt sina pengar på att slippa regler.
 Om rädsla för AI vore branschens affärsstrategi
 vore det ett märkligt sätt att driva den.
 
-För det tredje har jag svårt att förstå hur den reglering som jag och många andra vill se 
+För det tredje har jag svårt att förstå hur den reglering som jag och många andra vill se
 skulle gynna de stora AI-företagen.
 Det jag vill se, och det [PauseAI](https://pauseai.se/) driver,
 är regler för utvecklingen av de mest avancerade modellerna.
@@ -213,7 +225,7 @@ då reglerar ingen dem.
 ## Några slutord
 
 Det är utmärkt att Rapport alls tog upp det här.
-Det är i hög tid att denna fråga nu är på dagordningen.
+Det är hög tid att denna fråga nu är på dagordningen.
 Och jag förstår reflexen att vända sig till den lugna, skeptiska experten:
 hypen kring AI är verklig,
 och det är egenintresset hos dem som säljer den också.
