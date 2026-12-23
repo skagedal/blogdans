@@ -108,6 +108,7 @@ export default async function PostPage({
               pageId={slug}
               hackernews={post.hackernews}
               bluesky={post.bluesky}
+              x={post.x}
               linkedin={post.linkedin}
             />
           )}

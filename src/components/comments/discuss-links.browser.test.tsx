@@ -21,6 +21,15 @@ test('joins two links with "or"', async () => {
   )
 })
 
+test('includes X', async () => {
+  const screen = await render(<DiscussLinks bluesky="https://bsky.example" x="https://x.example" />)
+
+  await expect.element(screen.getByText(/Discuss this post on/)).toHaveTextContent(
+    'Discuss this post on Blue Sky or X.'
+  )
+  await expect.element(screen.getByRole('link', { name: 'X' })).toHaveAttribute('href', 'https://x.example')
+})
+
 test('renders nothing without links', async () => {
   const screen = await render(<DiscussLinks />)
 

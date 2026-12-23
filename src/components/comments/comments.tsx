@@ -11,10 +11,11 @@ type Props = {
   pageId: string;
   hackernews?: string;
   bluesky?: string;
+  x?: string;
   linkedin?: string;
 }
 
-export async function Comments({ pageId, hackernews, bluesky, linkedin }: Props) {
+export async function Comments({ pageId, hackernews, bluesky, x, linkedin }: Props) {
   const user = await getUser();
 
   return (
@@ -23,7 +24,7 @@ export async function Comments({ pageId, hackernews, bluesky, linkedin }: Props)
         <MessageSquare className="mr-2 h-5 w-5" />
         Comments
       </h2>
-      <DiscussLinks hackernews={hackernews} bluesky={bluesky} linkedin={linkedin} />
+      <DiscussLinks hackernews={hackernews} bluesky={bluesky} x={x} linkedin={linkedin} />
       <ClientContext>
         <FormOrLogin pageId={pageId} user={user} />
         <CommentsList pageId={pageId} />

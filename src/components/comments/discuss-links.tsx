@@ -4,17 +4,19 @@ import { Anchor } from "@/components/ui/typography";
 type Props = {
   hackernews?: string;
   bluesky?: string;
+  x?: string;
   linkedin?: string;
 };
 
-export function DiscussLinks({ hackernews, bluesky, linkedin }: Props) {
-  if (!hackernews && !bluesky && !linkedin) {
+export function DiscussLinks({ hackernews, bluesky, x, linkedin }: Props) {
+  if (!hackernews && !bluesky && !x && !linkedin) {
     return null;
   }
 
   const links = [
     { key: "hn", href: hackernews, label: "Hacker News" },
     { key: "bsky", href: bluesky, label: "Blue Sky" },
+    { key: "x", href: x, label: "X" },
     { key: "li", href: linkedin, label: "Linked In" },
   ].filter((link): link is typeof link & { href: string } => !!link.href);
 

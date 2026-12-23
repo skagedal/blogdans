@@ -18,6 +18,7 @@ const Front = z.object({
   ogImage: z.string().optional(),
   hackernews: z.string().url().optional(),
   bluesky: z.string().url().optional(),
+  x: z.string().url().optional(),
   linkedin: z.string().url().optional(),
 });
 
@@ -34,6 +35,7 @@ export type Post = {
   ogImage?: string;
   hackernews?: string;
   bluesky?: string;
+  x?: string;
   linkedin?: string;
 };
 
@@ -88,7 +90,7 @@ export async function getAllPosts(): Promise<Post[]> {
 
     const raw = await fs.readFile(path.join(postsDir, file), "utf8");
     const { data } = matter(raw);
-    const { title, date: frontmatterDate, draft, summary, lang, tags, ogImage, hackernews, bluesky, linkedin } = Front.parse(data);
+    const { title, date: frontmatterDate, draft, summary, lang, tags, ogImage, hackernews, bluesky, x, linkedin } = Front.parse(data);
     const date = frontmatterDate ?? getDateFromSlug(parsed.slug);
     posts.push({
       title,
@@ -102,6 +104,7 @@ export async function getAllPosts(): Promise<Post[]> {
       ogImage,
       hackernews,
       bluesky,
+      x,
       linkedin,
     });
   }
@@ -118,7 +121,7 @@ export async function getPost(slug: string): Promise<PostComplete> {
     throw new Error(`Post not found: ${slug}`);
   }
   const { data, content } = matter(found.raw);
-  const { title, date: frontmatterDate, draft, summary, lang, tags, ogImage, hackernews, bluesky, linkedin } = Front.parse(data);
+  const { title, date: frontmatterDate, draft, summary, lang, tags, ogImage, hackernews, bluesky, x, linkedin } = Front.parse(data);
   const date = frontmatterDate ?? getDateFromSlug(slug);
 
   // Build the current post
@@ -134,6 +137,7 @@ export async function getPost(slug: string): Promise<PostComplete> {
     ogImage,
     hackernews,
     bluesky,
+    x,
     linkedin,
     content,
   };
