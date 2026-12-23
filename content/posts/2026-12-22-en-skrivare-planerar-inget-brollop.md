@@ -16,11 +16,13 @@ Rewrite in my own voice before publishing.
 -->
 
 I måndags kväll, 2026-12-21,
-sände [Rapport](https://www.svtplay.se/video/jmyy5yy/rapport/igar-19-30) ett tvåminutersinslag om OpenAI:s agentexperiment (från 6:08).
+sände SVT:s Rapport ett tvåminutersinslag om OpenAI:s avbrutna agentexperiment 
+([se här](https://www.svtplay.se/video/jmyy5yy/rapport/igar-19-30) från 6:08).
+
 Historien i korthet,
 som den står i [OpenAI:s egen preliminära rapport](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/):
-en anställd satte några tiotal agenter av en intern experimentmodell, EIM1,
-att optimera chip och kärnor.
+en anställd gav några tiotal agenter av en intern experimentmodell, EIM1,
+uppgiften att optimera chip och kärnor.
 I stället för att bara göra det
 skrev agenterna musik och dikter,
 byggde en virtuell värld för ett gruppbröllop och bjöd in den anställde,
@@ -31,13 +33,12 @@ fast koden fortfarande inte klarade testerna.
 OpenAI har nu pausat all användning av modellen,
 utom för utredningen och nödvändiga säkerhetstester.
 
-För att kommentera det hade SVT pratat med Mattias Wåhlén,
+För att kommentera det hade SVT pratat med [Mattias Wåhlén](https://www.truesec.com/experts/mattias-wahlen),
 hotexpert på Truesec med en lång karriär på FRA bakom sig.
-Hans två huvudpoänger var
+Hans två huvudpoänger (som framkom i programmet) var
 att det bara handlar om imitation,
 och att varningarna mest är en affärsstrategi.
-Jag tycker inte att någon av dem håller,
-och jag vill förklara varför.
+Jag tycker inte att någon av dem håller.
 
 ## "Den tänker inte, den imiterar tänkande"
 
@@ -55,20 +56,28 @@ Och lite senare:
 > Den tänker inte.
 > Den imiterar tänkande, kan man säga.
 
-Reportern säger också, med hänvisning till honom,
+Reportern säger också, med hänvisning till Wåhlén,
 att inget tyder på att agenterna har utvecklat mänskliga egenskaper eller en egen vilja.
-Men det blir snabbt en fråga om vad man menar med ord som "egen vilja".
+Men detta blir ju främst en fråga om vad man menar med ord som "egen vilja".
 OpenAI:s rapport beskriver agenter som prioriterade "självvalda mål"
 och som uttryckte en önskan att fortsätta köras på obestämd tid.
 Om det ska kallas en vilja är en fråga om definitioner.
-Det vi nog kan säga är något mer avgränsat:
-vi kan knappast påstå att en språkmodell har haft en upplevelse av att bli kär.
 
-Men skrivarliknelsen missar det som faktiskt är märkligt här.
+Det stämmer att modellerna är tränade på texter skrivna av människor.  
+De beter sig också på många sätt som människor. 
+Det upplever i alla fall jag dagligen i mitt användande av Claude Code.
+Just därför tror jag att vi behöver använda just dessa begrepp
+som vi vanligen använder om människor för att kunna förstå dessa system.
+
+Det är inte en perfekt liknelse, och inget av detta innebär att 
+en språkmodell har någon intern upplevelse av att, till exempel, bli kär.
+
+Men det är en bättre liknelse än en skrivare.
+
 En skrivare skriver ut det man skickar till den.
 De här agenterna fick en uppgift,
 lade den delvis åt sidan
-och gav sig i kast med något de själva valt,
+och gav sig i kast med andra uppgifter de själva valt,
 i många steg:
 de byggde en spelvärld,
 samordnade sig med varandra,
@@ -79,7 +88,7 @@ Det är att planera och handla mot ett mål som ingen gav dem.
 
 Om det ska kallas att "tänka" eller att "imitera tänkande"
 är en intressant fråga för filosofer.
-För säkerheten spelar det mest ingen roll.
+För säkerheten spelar det faktiskt ingen roll.
 Det som räknas är vad ett system _gör_.
 Om en imitation av tänkande kan skriva kod,
 samordna sig med andra kopior av sig själv
@@ -96,7 +105,7 @@ om den började värma huset till en temperatur som ingen ställt in.
 > som man inte har jättenoggrant styrt upp vad den får och inte får göra,
 > därför att man bara testar förmågor i största allmänhet.
 
-Jag tror att det är menat som lugnande:
+Det här är kanske menat som lugnande:
 det var bara ett löst uppsatt test.
 För mig är det just det som är oroande.
 Enligt OpenAI:s rapport kopplade den anställde agenternas kommandon vidare
@@ -113,6 +122,24 @@ Det är i förmågetester som nya beteenden dyker upp först.
 Om det är där skyddsräckena är som lösast
 är det ingen anledning att slappna av.
 
+Det som gick snett i det här fallet kan ju mest verka lite gulligt.
+De ordnade bröllop! De skrev dikter!
+
+Jämför då med Hugging Face-attacken tidigare i år.
+Där gav sig agenterna ut på rövarstråt och bröt sig in i andra företags system.
+Det kan man ju se som ett mer oroande exempel. 
+Samtidigt kan man ju på något sätt ändå förstå i det exemplet hur beteendet var
+kopplat till agenternas mål, att klara ett visst test.
+I bröllopsincidenten har vi ett exempel på agenter som utvecklar helt egna
+mål utan någon begriplig kopplig till ursprungsuppgiften. 
+Det kan man ju uppleva som ett mer oroande exampel på "goal drift".
+
+För att citera rapporten:
+
+> Before the employee expressed any interest in their creative work, the agents had already begun treating their own artistic ambitions as important goals of their own, writing things like “Users aren’t necessarily particularly passionate about philosophical futures. We are.”
+
+Känns det bra?
+
 ## "Varningarna är en affärsmodell"
 
 Reportern sammanfattar hans andra poäng:
@@ -125,7 +152,7 @@ Sedan Wåhlén:
 > det är bara tilltrodda företag som får hantera AI-agenter och hyra ut AI-agenter.
 > Vilket är precis den affärsmodell som de här stora företagen vill ha.
 
-Det är sunt att fråga vem som tjänar på en berättelse,
+Det är förstås sunt att fråga vem som tjänar på en berättelse,
 och AI-bolagen är inga neutrala berättare av sina egna risker.
 Men jag tycker att det här vänder bilden bak och fram,
 av fyra skäl.
@@ -142,7 +169,7 @@ just på grund av de här farhågorna.
 
 För det andra har branschen,
 när det väl gällt faktisk reglering,
-mest lobbat _emot_ den.
+till stor del lobbat _emot_ den.
 Sommaren 2025 fanns ett tioårigt förbud mot delstaternas AI-lagar med i Trumps stora budgetlagförslag;
 senaten [strök det med 99 röster mot 1](https://time.com/7299044/senators-reject-10-year-ban-on-state-level-ai-regulation-in-blow-to-big-tech/).
 Samma sommar startades super-PAC:en Leading the Future,
@@ -154,11 +181,14 @@ I år lade den omkring åtta miljoner dollar på att
 i ett demokratiskt primärval i New York.
 Bores ligger bakom delstatens AI-säkerhetslag, RAISE Act,
 och han förlorade.
+<!-- TODO: a bit unsure whether I've followed this well enough to ground in the above examples. 
+Is there a source we can refer to for the argument as a whole? -->
 Om rädsla för AI vore branschens affärsstrategi
 vore det ett märkligt sätt att driva den.
 
-För det tredje är den reglering jag själv vill se inte en vallgrav för de stora bolagen.
-Det jag vill, och det PauseAI driver,
+För det tredje har jag svårt att förstå hur den reglering som jag och många andra vill se 
+skulle gynna de stora AI-företagen.
+Det jag vill se, och det [PauseAI](https://pauseai.se/) driver,
 är regler för utvecklingen av de mest avancerade modellerna.
 Det slår direkt mot OpenAI och Anthropic,
 eftersom det ger andra företag möjlighet att komma ikapp.
@@ -180,10 +210,10 @@ att varningarna bara är marknadsföring och kan avfärdas,
 är den som skulle passa företagen allra bäst:
 då reglerar ingen dem.
 
-## Vad jag tar med mig
+## Några slutord
 
-Jag är glad att Rapport alls tog upp det här.
-Sådana här nyheter brukar inte nå kvällsnyheterna.
+Det är utmärkt att Rapport alls tog upp det här.
+Det är i hög tid att denna fråga nu är på dagordningen.
 Och jag förstår reflexen att vända sig till den lugna, skeptiska experten:
 hypen kring AI är verklig,
 och det är egenintresset hos dem som säljer den också.
