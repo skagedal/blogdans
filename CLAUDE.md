@@ -28,6 +28,8 @@ This is a Next.js blog application for skagedal.tech with App Router, featuring:
   `<Asciinema src=... alt=... />` (allowlist in `src/components/markdown-components.tsx`).
   The RSS feed replaces components with their `alt` text. See `RECORDING.md` for casts.
 - **Draft support**: Posts can be marked as drafts in frontmatter
+- **Language**: `lang: sv` (any BCP 47 tag) marks a post not written in English; the post page sets it
+  on the title and body, while the site itself stays `lang="en"`
 - **Navigation**: Chronological ordering with prev/next links
 - **Standalone pages** stored in `/content/pages/` (e.g. About, CV), served at `/<slug>`
   by `src/app/[slug]/page.tsx`. Frontmatter: `title`, optional `navTitle`, `navOrder`
@@ -64,6 +66,17 @@ Supports flexible configuration:
 - API endpoint at `/src/app/api/posts/[slug]/comment/route.ts`
 - Moderation workflow (comments need approval to display)
 - Login required to comment
+
+## Writing posts and pages
+
+Write new prose in `content/` with [semantic line breaks](https://sembr.org/):
+a new line after each sentence, and at clause boundaries where a sentence runs long.
+Markdown joins the lines into one paragraph, so the rendered post is unchanged,
+but diffs and line comments in review point at a sentence rather than a whole paragraph.
+Don't rewrap existing posts just for this; use it for new text and for passages you rewrite.
+
+A comment on a line of its own (`<!-- ... -->`) ends the paragraph it sits in,
+so put TODO comments between paragraphs, not inside them.
 
 ## Configuration
 - App is configured via environment variables, read in `/src/config.ts`
