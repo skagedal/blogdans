@@ -165,16 +165,31 @@ YAML
 
   kubectl -n "$NS" rollout status "deploy/${name}" --timeout=180s
 
-  # Link the preview from the PR description, once.
+  # Post a comment linking the preview, or update it in place on later
+  # pushes. A hidden marker identifies our comment, so repeated deploys
+  # refresh the one comment (with the current commit) instead of editing the
+  # PR description or adding a comment per push.
   local url="https://${host}/"
-  local body
-  body=$(gh api "repos/${GH_REPO}/pulls/${n}" --jq '.body // ""')
-  case "$body" in
-    *"$url"*) echo "PR #${n} already links the preview" ;;
-    *) printf 'Preview: %s\n\n%s' "$url" "$body" \
-         | gh api -X PATCH "repos/${GH_REPO}/pulls/${n}" -F body=@- --silent
-       echo "Linked the preview from PR #${n}" ;;
-  esac
+  local sha="${image##*-}"
+  local marker="<!-- blogdans-preview -->"
+  local comment
+  comment="${marker}
+🔎 **Preview:** ${url}
+
+Built from \`${sha}\`. Runs read-only against the production database, so posts, pages, the archive and search work — signing in and commenting do not."
+
+  local existing
+  existing=$(gh api "repos/${GH_REPO}/issues/${n}/comments" --paginate \
+    --jq "map(select(.body | contains(\"${marker}\"))) | .[0].id // empty")
+  if [ -n "$existing" ]; then
+    printf '%s' "$comment" \
+      | gh api -X PATCH "repos/${GH_REPO}/issues/comments/${existing}" -F body=@- --silent
+    echo "Updated the preview comment on PR #${n}"
+  else
+    printf '%s' "$comment" \
+      | gh api "repos/${GH_REPO}/issues/${n}/comments" -F body=@- --silent
+    echo "Posted the preview comment on PR #${n}"
+  fi
 }
 
 reconcile() {
