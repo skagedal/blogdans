@@ -1,0 +1,206 @@
+#!/usr/bin/env bash
+# Manage per-PR preview deployments of blogdans in the `blogdans` namespace.
+# Called only from preview-deploy.yml (which runs from main, with the deploy
+# kubeconfig already set up by ci/setup-kubeconfig). Requires $KUBECONFIG and,
+# for PR body/listing, $GH_TOKEN + $GH_REPO.
+#
+# The infrastructure these previews rely on lives in the skagedal.tech repo:
+# the read-only `database_url_ro` key on the `blogdans` Secret, the shared
+# `preview-tls` wildcard cert, the *.preview.skagedal.tech DNS record, and
+# the RBAC that lets this account create/delete Deployments/Services/Ingresses
+# in the namespace. See that repo's specs/drafts/blogdans-pr-previews.md.
+#
+# Resource names are `blogdans-pr-<n>` and every object carries a
+# `preview-pr=<n>` label; both the reconcile here and the monitoring alert
+# exclusions over there depend on that convention.
+set -euo pipefail
+
+NS=blogdans
+DOMAIN=preview.skagedal.tech
+
+usage() {
+  echo "usage: ci/preview {deploy <pr-number> <image>|reconcile}" >&2
+  exit 1
+}
+
+deploy() {
+  local n=$1 image=$2
+  local name="blogdans-pr-${n}"
+  local host="pr-${n}.${DOMAIN}"
+
+  echo "==> Deploying preview for PR #${n} at https://${host}/"
+  kubectl apply -f - <<YAML
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ${name}
+  namespace: ${NS}
+  labels:
+    app: ${name}
+    preview-pr: "${n}"
+spec:
+  replicas: 1
+  # Previews don't need zero-downtime; Recreate keeps the footprint to one
+  # pod instead of surging to two on each update.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: ${name}
+  template:
+    metadata:
+      labels:
+        app: ${name}
+        preview-pr: "${n}"
+    spec:
+      imagePullSecrets:
+        - name: dockerhub
+      initContainers:
+        - name: wait-for-postgres
+          image: postgres:16-alpine
+          command:
+            - sh
+            - -c
+            - until pg_isready -q -h postgres.blogdans.svc.cluster.local -p 5432; do echo "waiting for postgres"; sleep 2; done
+      containers:
+        - name: blogdans
+          image: ${image}
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+              name: http
+          env:
+            - name: NODE_ENV
+              value: production
+            - name: PORT
+              value: "3000"
+            # Read-only role: content renders from the markdown baked into the
+            # image and rows production already wrote; writes (startup sync,
+            # login, comments) fail harmlessly. The readiness probe is /about,
+            # which needs no database, so the pod still goes ready.
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: blogdans
+                  key: database_url_ro
+            - name: BETTER_AUTH_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: blogdans
+                  key: auth_secret
+            - name: AUTH_GOOGLE_ID
+              valueFrom:
+                secretKeyRef:
+                  name: blogdans
+                  key: auth_google_id
+            - name: AUTH_GOOGLE_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: blogdans
+                  key: auth_google_secret
+            - name: BETTER_AUTH_URL
+              value: https://${host}
+          readinessProbe:
+            httpGet:
+              path: /about
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /about
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ${name}
+  namespace: ${NS}
+  labels:
+    preview-pr: "${n}"
+spec:
+  selector:
+    app: ${name}
+  ports:
+    - name: http
+      port: 80
+      targetPort: 3000
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ${name}
+  namespace: ${NS}
+  labels:
+    preview-pr: "${n}"
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - ${host}
+      secretName: preview-tls
+  rules:
+    - host: ${host}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ${name}
+                port:
+                  number: 80
+YAML
+
+  kubectl -n "$NS" rollout status "deploy/${name}" --timeout=180s
+
+  # Link the preview from the PR description, once.
+  local url="https://${host}/"
+  local body
+  body=$(gh api "repos/${GH_REPO}/pulls/${n}" --jq '.body // ""')
+  case "$body" in
+    *"$url"*) echo "PR #${n} already links the preview" ;;
+    *) printf 'Preview: %s\n\n%s' "$url" "$body" \
+         | gh api -X PATCH "repos/${GH_REPO}/pulls/${n}" -F body=@- --silent
+       echo "Linked the preview from PR #${n}" ;;
+  esac
+}
+
+reconcile() {
+  echo "==> Reconciling previews against open PRs"
+  local open existing n
+  open=$(gh pr list --state open --limit 100 --json number --jq '.[].number' | sort -u)
+  existing=$(kubectl -n "$NS" get deploy -l preview-pr \
+    -o jsonpath='{range .items[*]}{.metadata.labels.preview-pr}{"\n"}{end}' | sort -u)
+  for n in $existing; do
+    [ -n "$n" ] || continue
+    if ! grep -qx "$n" <<<"$open"; then
+      echo "Removing preview for closed PR #${n}"
+      kubectl -n "$NS" delete deploy,svc,ingress -l "preview-pr=${n}" --ignore-not-found
+    fi
+  done
+}
+
+case "${1:-}" in
+  deploy)
+    [ $# -eq 3 ] || usage
+    deploy "$2" "$3"
+    ;;
+  reconcile)
+    reconcile
+    ;;
+  *)
+    usage
+    ;;
+esac

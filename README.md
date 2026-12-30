@@ -47,6 +47,26 @@ SHOW_DRAFTS=true pnpm dev
 
 Posts are marked as drafts using the `draft: true` frontmatter in the markdown files.
 
+## Preview deployments
+
+Every pull request from a branch in this repo gets a live preview at
+`https://pr-<n>.preview.skagedal.tech/`, linked from the PR description and
+updated on each push. `preview-build.yml` builds the image from the PR's code
+with no secrets; `preview-deploy.yml` then runs from `main` to push it and
+apply a `blogdans-pr-<n>` Deployment/Service/Ingress to the `blogdans`
+namespace, and prunes previews for closed PRs.
+
+Previews read the production database through a **read-only** role, so a
+preview can't write to or migrate it. The upshot: content (posts, pages,
+archive, search) renders, but anything that writes — logging in, posting a
+comment, the startup post-sync — fails quietly. A post that exists only on
+the PR has no comment data behind it, but still renders.
+
+The cluster-side pieces these rely on (the read-only DB role, the shared
+`preview-tls` cert, the `*.preview.skagedal.tech` DNS, the deploy RBAC) live
+in the `skagedal.tech` repo; its `specs/drafts/blogdans-pr-previews.md` is the
+full design and the contract between the two repos.
+
 ## Library choices
 
 - To render Markdown, I use [react-markdown](https://github.com/remarkjs/react-markdown). In the future, I might dive deeper into this jungle of [remark](https://github.com/remarkjs/remark),  [react-remark](https://github.com/remarkjs/react-remark) and [rehype-react](https://github.com/rehypejs/rehype-react). I use remark-gfm to support the syntax I use from previous Jekyll setup. I don't use Next's mdx integration because I want more control over the rendering, but I might want to add some kind of MDX support later.
