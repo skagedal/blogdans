@@ -50,8 +50,8 @@ Posts are marked as drafts using the `draft: true` frontmatter in the markdown f
 ## Preview deployments
 
 Every pull request from a branch in this repo gets a live preview at
-`https://pr-<n>.preview.skagedal.tech/`, linked from the PR description and
-updated on each push. `preview-build.yml` builds the image from the PR's code
+`https://pr-<n>.preview.skagedal.tech/`, linked from a comment on the PR
+(refreshed in place on each push). `preview-build.yml` builds the image from the PR's code
 with no secrets; `preview-deploy.yml` then runs from `main` to push it and
 apply a `blogdans-pr-<n>` Deployment/Service/Ingress to the `blogdans`
 namespace, and prunes previews for closed PRs.
