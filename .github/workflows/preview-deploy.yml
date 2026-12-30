@@ -1,0 +1,71 @@
+name: Preview deploy
+
+# Publishes the image that Preview build produced as a per-PR preview at
+# https://pr-<n>.preview.skagedal.tech/, and reconciles away previews for
+# closed PRs. Runs on workflow_run, so it executes from main's workflow
+# definition and main's ci/ scripts — never a PR's — and uses the `deploy`
+# environment's secrets. The only PR-authored thing it touches is the built
+# image, which runs in-cluster against a read-only database.
+on:
+  workflow_run:
+    workflows: ["Preview build"]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy the preview
+    # Only for a successful same-repo pull_request build.
+    if: >-
+      ${{ github.event.workflow_run.conclusion == 'success'
+          && github.event.workflow_run.event == 'pull_request'
+          && github.event.workflow_run.head_repository.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    environment: deploy
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: write
+    steps:
+      - name: Check out main (for ci/ scripts, never the PR)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Download the preview build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh run download "${{ github.event.workflow_run.id }}" -n preview -D artifact
+      - name: Read the build metadata
+        run: |
+          set -euo pipefail
+          # PR_NUMBER and IMAGE_TAG, written by preview-build.yml.
+          grep -E '^(PR_NUMBER|IMAGE_TAG)=' artifact/preview.env >> "$GITHUB_ENV"
+      - name: Log in to Docker Hub
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Push the preview image
+        run: |
+          set -euo pipefail
+          docker load -i artifact/image.tar
+          docker push "$IMAGE_TAG"
+      - name: Set up kubectl
+        uses: azure/setup-kubectl@bda439f5f36b99b262ebdcd3613869bddb064c8e # v5.2.0
+      - name: Configure kubeconfig
+        env:
+          KUBECONFIG_BASE64: ${{ secrets.KUBECONFIG_BASE64 }}
+        run: ./ci/setup-kubeconfig
+      - name: Deploy the preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: ./ci/preview deploy "$PR_NUMBER" "$IMAGE_TAG"
+      - name: Remove previews for closed PRs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: ./ci/preview reconcile
