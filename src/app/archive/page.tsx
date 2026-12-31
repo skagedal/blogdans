@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { format } from "date-fns";
 import { getAllPosts } from "@/lib/posts";
-import { archivePage, parseFrom } from "@/lib/archive";
+import { archiveCalendar, archivePage, dayOf, parseFrom } from "@/lib/archive";
+import { ArchiveCalendar } from "@/components/archive-calendar";
 import { Footer } from "@/components/footer";
 import { PostList } from "@/components/post-list";
-import { Paragraph } from "@/components/ui/typography";
+import { Anchor, Paragraph } from "@/components/ui/typography";
 
 export const metadata: Metadata = {
   title: "Archive",
@@ -17,18 +18,41 @@ interface ArchiveProps {
 
 export default async function Archive({ searchParams }: ArchiveProps) {
   const from = parseFrom((await searchParams).from);
-  const page = archivePage(await getAllPosts(), from);
+  const posts = await getAllPosts();
 
+  // No `from`: the archive overview — a year/month calendar grid.
+  if (!from) {
+    const newest = posts[0];
+    return (
+      <>
+        <main className="mx-auto max-w-3xl flex-1 p-4">
+          <header className="mb-8">
+            <h1 className="text-3xl sm:text-4xl font-bold mb-2">Archive</h1>
+            {newest && (
+              <p className="text-muted-foreground">
+                <Anchor href={`/archive?from=${dayOf(newest)}`}>
+                  All posts, newest first →
+                </Anchor>
+              </p>
+            )}
+          </header>
+          <ArchiveCalendar years={archiveCalendar(posts)} />
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
+  // With `from`: the paged list, posts on or before that date, newest first.
+  const page = archivePage(posts, from);
   return (
     <>
       <main className="mx-auto max-w-3xl flex-1 p-4">
         <header className="mb-8">
           <h1 className="text-3xl sm:text-4xl font-bold mb-2">Archive</h1>
-          {from && (
-            <p className="text-muted-foreground">
-              Posts from {format(new Date(from), "MMMM d, yyyy")} and earlier
-            </p>
-          )}
+          <p className="text-muted-foreground">
+            Posts from {format(new Date(from), "MMMM d, yyyy")} and earlier
+          </p>
         </header>
         {page.posts.length > 0 ? (
           <PostList posts={page.posts} />

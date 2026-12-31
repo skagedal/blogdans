@@ -52,3 +52,67 @@ export function parseFrom(value: string | string[] | undefined): string | undefi
   }
   return Number.isNaN(Date.parse(value)) ? undefined : value;
 }
+
+export type ArchiveMonth = {
+  year: number;
+  /** 1-12. */
+  month: number;
+  count: number;
+  /** `?from=` value that lands the paged archive on this month, if it has posts. */
+  from?: string;
+};
+
+export type ArchiveYear = {
+  year: number;
+  /** All twelve months in display order: the Oct–Dec row first, Jan–Mar last. */
+  months: ArchiveMonth[];
+  hasPosts: boolean;
+};
+
+/**
+ * Month numbers in the order a year block shows them: the newest quarter on
+ * top, the oldest at the bottom, each row running Jan→Dec left to right.
+ *
+ *     Oct Nov Dec
+ *     Jul Aug Sep
+ *     Apr May Jun
+ *     Jan Feb Mar
+ */
+const MONTH_DISPLAY_ORDER = [10, 11, 12, 7, 8, 9, 4, 5, 6, 1, 2, 3];
+
+/**
+ * The archive as a calendar: one entry per year from the first post's year
+ * through the current year, newest first, each with its twelve months in
+ * display order. A month that has posts carries a `from` that jumps into the
+ * paged archive at that month's newest post.
+ *
+ * @param posts All posts, newest first
+ * @param now The date whose year is the latest shown (defaults to today)
+ */
+export function archiveCalendar(posts: Post[], now: Date = new Date()): ArchiveYear[] {
+  const counts = new Map<string, number>();
+  const newestDay = new Map<string, string>();
+  let firstYear = now.getUTCFullYear();
+
+  for (const p of posts) {
+    const year = p.date.getUTCFullYear();
+    const key = `${year}-${p.date.getUTCMonth() + 1}`;
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+    // posts arrive newest first, so the first day seen for a month is its newest
+    if (!newestDay.has(key)) newestDay.set(key, dayOf(p));
+    if (year < firstYear) firstYear = year;
+  }
+
+  const years: ArchiveYear[] = [];
+  for (let year = now.getUTCFullYear(); year >= firstYear; year--) {
+    let hasPosts = false;
+    const months = MONTH_DISPLAY_ORDER.map((month) => {
+      const key = `${year}-${month}`;
+      const count = counts.get(key) ?? 0;
+      if (count > 0) hasPosts = true;
+      return { year, month, count, from: count > 0 ? newestDay.get(key) : undefined };
+    });
+    years.push({ year, months, hasPosts });
+  }
+  return years;
+}
