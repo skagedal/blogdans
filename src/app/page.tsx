@@ -1,5 +1,4 @@
 import { getAllPosts } from "@/lib/posts";
-import { dayOf } from "@/lib/archive";
 import { Footer } from "@/components/footer";
 import { PostList } from "@/components/post-list";
 import { Anchor, H2, Paragraph } from "@/components/ui/typography";
@@ -26,7 +25,7 @@ export default async function BlogIndex() {
             <PostList posts={posts.slice(0, LATEST_POSTS)} heading="h3" />
             {more && (
               <Paragraph className="mt-10">
-                <Anchor href={`/archive?from=${dayOf(more)}`}>More posts →</Anchor>
+                <Anchor href="/archive">More posts →</Anchor>
               </Paragraph>
             )}
           </section>
