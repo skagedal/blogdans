@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { format } from "date-fns";
 import { getPost, getAllPosts } from "@/lib/posts";
+import { baseOpenGraph, ogImageSize, ogLocale } from "@/lib/open-graph";
+import { getSite } from "@/lib/site";
 import type { Metadata } from "next";
 import { MarkdownPost, MdxPost } from "@/components/markdown-components";
 import { Footer } from "@/components/footer";
@@ -45,18 +47,19 @@ export async function generateMetadata(
     title: post.title,
     description,
     openGraph: {
+      ...baseOpenGraph(),
+      locale: ogLocale(post.lang),
       type: "article",
       title: post.title,
       description,
       url: `/posts/${post.slug}`,
       publishedTime: post.date.toISOString(),
-      authors: ["Simon Kågedal"],
+      authors: [new URL("/about", getSite().url).href],
       tags: post.tags,
       images: [
         {
           url: ogImageUrl,
-          width: 1200,
-          height: 630,
+          ...ogImageSize,
           alt: post.title,
         },
       ],

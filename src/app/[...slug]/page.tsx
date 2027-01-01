@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import z from "zod";
 import { getAllPages, getPage } from "@/lib/pages";
+import { baseOpenGraph, defaultOgImage } from "@/lib/open-graph";
 import { MarkdownPost } from "@/components/markdown-components";
 import { Footer } from "@/components/footer";
 
@@ -46,15 +47,17 @@ export async function generateMetadata(
     title: page.title,
     description,
     openGraph: {
+      ...baseOpenGraph(),
       type: "website",
       title: page.title,
       description,
       url: `/${page.slug}`,
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: page.title,
       description,
+      images: [defaultOgImage()],
     },
   };
 }
